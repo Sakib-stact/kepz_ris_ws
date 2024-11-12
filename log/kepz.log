@@ -1,0 +1,35 @@
+2024-09-04T09:28:53.265+06:00  INFO 11460 --- [kepz] [restartedMain] com.ati.kepz.KepzApplication             : Starting KepzApplication using Java 17.0.11 with PID 11460 (F:\Spring Boot\kepz\target\classes started by user in F:\Spring Boot\kepz)
+2024-09-04T09:28:53.273+06:00  INFO 11460 --- [kepz] [restartedMain] com.ati.kepz.KepzApplication             : No active profile set, falling back to 1 default profile: "default"
+2024-09-04T09:28:53.770+06:00  INFO 11460 --- [kepz] [restartedMain] o.s.b.devtools.restart.ChangeableUrls    : The Class-Path manifest attribute in C:\Users\user\.m2\repository\com\oracle\database\jdbc\ojdbc11\21.9.0.0\ojdbc11-21.9.0.0.jar referenced one or more files that do not exist: file:/C:/Users/user/.m2/repository/com/oracle/database/jdbc/ojdbc11/21.9.0.0/oraclepki.jar
+2024-09-04T09:28:53.800+06:00  INFO 11460 --- [kepz] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2024-09-04T09:28:53.800+06:00  INFO 11460 --- [kepz] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2024-09-04T09:28:56.891+06:00  INFO 11460 --- [kepz] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2024-09-04T09:28:56.925+06:00  INFO 11460 --- [kepz] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 23 ms. Found 0 JPA repository interfaces.
+2024-09-04T09:28:58.349+06:00  INFO 11460 --- [kepz] [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2024-09-04T09:28:58.429+06:00  INFO 11460 --- [kepz] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2024-09-04T09:28:58.429+06:00  INFO 11460 --- [kepz] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.26]
+2024-09-04T09:28:58.519+06:00  INFO 11460 --- [kepz] [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/kepz]   : Initializing Spring embedded WebApplicationContext
+2024-09-04T09:28:58.519+06:00  INFO 11460 --- [kepz] [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 4718 ms
+2024-09-04T09:28:59.247+06:00  INFO 11460 --- [kepz] [restartedMain] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2024-09-04T09:28:59.408+06:00  INFO 11460 --- [kepz] [restartedMain] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.4.9.Final
+2024-09-04T09:28:59.554+06:00  INFO 11460 --- [kepz] [restartedMain] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2024-09-04T09:29:00.270+06:00  INFO 11460 --- [kepz] [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2024-09-04T09:29:00.362+06:00  INFO 11460 --- [kepz] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2024-09-04T09:29:00.367+06:00  WARN 11460 --- [kepz] [restartedMain] c.zaxxer.hikari.util.DriverDataSource    : Registered driver with driverClassName=oracle.jdbc.driver.OracleDriver was not found, trying direct instantiation.
+2024-09-04T09:29:01.257+06:00  INFO 11460 --- [kepz] [restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection oracle.jdbc.driver.T4CConnection@22e4de72
+2024-09-04T09:29:01.264+06:00  INFO 11460 --- [kepz] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2024-09-04T09:29:01.507+06:00  WARN 11460 --- [kepz] [restartedMain] org.hibernate.dialect.Dialect            : HHH000511: The 12.2.0 version for [org.hibernate.dialect.OracleDialect] is no longer supported, hence certain features may not work properly. The minimum supported version is 19.0.0. Check the community dialects project for available legacy versions.
+2024-09-04T09:29:01.538+06:00  WARN 11460 --- [kepz] [restartedMain] org.hibernate.orm.deprecation            : HHH90000025: OracleDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2024-09-04T09:29:02.340+06:00  INFO 11460 --- [kepz] [restartedMain] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2024-09-04T09:29:02.364+06:00  INFO 11460 --- [kepz] [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2024-09-04T09:29:02.467+06:00  WARN 11460 --- [kepz] [restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2024-09-04T09:29:03.350+06:00  INFO 11460 --- [kepz] [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2024-09-04T09:29:03.394+06:00  INFO 11460 --- [kepz] [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/kepz'
+2024-09-04T09:29:03.406+06:00  INFO 11460 --- [kepz] [restartedMain] com.ati.kepz.KepzApplication             : Started KepzApplication in 11.596 seconds (process running for 17.06)
+2024-09-04T10:30:32.498+06:00  WARN 11460 --- [kepz] [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1m572ms291µs200ns).
+2024-09-04T11:01:19.918+06:00  WARN 11460 --- [kepz] [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=47s220ms801µs).
+2024-09-04T11:34:33.551+06:00  WARN 11460 --- [kepz] [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1m43s391ms676µs700ns).
+2024-09-04T13:41:15.345+06:00  WARN 11460 --- [kepz] [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2m40s612ms331µs800ns).
+2024-09-04T18:03:03.270+06:00  INFO 11460 --- [kepz] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2024-09-04T18:03:03.288+06:00  INFO 11460 --- [kepz] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2024-09-04T18:03:03.308+06:00  INFO 11460 --- [kepz] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
