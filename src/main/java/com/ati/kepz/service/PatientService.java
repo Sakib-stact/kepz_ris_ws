@@ -2,6 +2,7 @@ package com.ati.kepz.service;
 
 import com.ati.kepz.model.PatientInfo;
 
+import java.sql.SQLException;
 import java.util.List;
 
 public interface PatientService {
@@ -34,7 +35,7 @@ public interface PatientService {
 
     String getPath();
 
-    void saveOrUpdateInfo(String employeeId, String accessionNo, String voucherNo, String testNo, String testName, String preBy, String fyBy, String vFirstBy, String vSecondBy, String pendingPadb);
+    void saveOrUpdateInfo(String employeeId,String  accessionNo, String voucherNo, String testNo, String testName, String preBy, String fyBy, String vFirstBy, String vSecondBy, String pendingPadb);
 
     void completeSaveOrUpdateInfo(String employeeId, String accessionNo, String voucherNo, String testNo, String testName, String preBy, String fyBy, String vFirstBy, String vSecondBy, String pendingPadb);
 }

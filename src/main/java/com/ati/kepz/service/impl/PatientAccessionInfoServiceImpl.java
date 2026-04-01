@@ -20,12 +20,15 @@ import java.util.List;
 public class PatientAccessionInfoServiceImpl implements PatientAccessionInfoService {
 
     @Override
-    public List<PatientAccessionInfo> DbPacsController(String accessionNo) {
+    public List<PatientAccessionInfo> DbPacsControllers(String accessionNo){
         List<PatientAccessionInfo> accessionInfos = new ArrayList<>();
-        try {
+//        Connection con= DBC.createPsCp();
+        try (Connection con= DBC.createCp();){
             String query="SELECT accession_no, Storage_path from "
                     + " vw_pacsviewchd where accession_no  =   '"+accessionNo+"'";
-            Connection con= DBC.createCp();
+            //String query="SELECT '24120100570449' accession_no, '\\\\192.168.0.24\\pac_image\\350D9491\\BE71A934' Storage_path";
+            log.info("Q : "+query);
+
             Statement st=con.createStatement();
             ResultSet rs=st.executeQuery(query);
             while (rs.next()){
@@ -35,9 +38,17 @@ public class PatientAccessionInfoServiceImpl implements PatientAccessionInfoServ
                 log.info("Location "+ pai.getStrlocation());
                 accessionInfos.add(pai);
             }
+
         }catch (SQLException ex){
             ex.printStackTrace();
         }
+//        finally {
+//            try {
+//                con.close();
+//            } catch (SQLException e) {
+//                throw new RuntimeException(e);
+//            }
+//        }
         return accessionInfos;
     }
 }

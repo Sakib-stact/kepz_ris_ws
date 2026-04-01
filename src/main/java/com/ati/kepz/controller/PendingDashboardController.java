@@ -5,7 +5,6 @@ import com.ati.kepz.service.PatientService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -113,7 +112,6 @@ public class PendingDashboardController {
                              @RequestParam(value = "vSecondBy")String vSecondBy,
                              @RequestParam(value = "pendingPadb")String pendingPadb)
                              {
-
                                  log.info("Save Method is called ! : "+employeeId+", "+accessionNo+", "+voucherNo+", "+testNo+", "+testName+", "+preBy+", "+fyBy+", "+vFirstBy+", "+vSecondBy+", "+pendingPadb);
         patientService.saveOrUpdateInfo(employeeId,accessionNo,voucherNo,testNo,testName,preBy,fyBy,vFirstBy,vSecondBy,pendingPadb);
     }

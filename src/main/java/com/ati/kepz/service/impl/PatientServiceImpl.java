@@ -17,7 +17,8 @@ public class PatientServiceImpl implements PatientService {
     @Override
     public List<PatientInfo> getPatientinfos() {
         List<PatientInfo> list=new ArrayList<>();
-        try{
+//        Connection con= DBC.createCp();
+        try(Connection con= DBC.createCp();){
             String query="SELECT PRIORITY, VOUCHER_NO,ACCESSION_NO, DELIVERY_DT, REG_NO,PATIENTNAME, ADMISSION_NO, TEST_NO, VOUCHER_DT, TEST_NAME,SC_DT,  RESULT_CHECK " +
                     "         FROM ( " +
                     "SELECT A.PRIORITY, " +
@@ -36,9 +37,10 @@ public class PatientServiceImpl implements PatientService {
                     "         WHERE ACCESSION_NO = A.ACCESSION_NO AND FINAL_FLAG = 'Y')     RESULT_CHECK " +
                     "  FROM DC_MODALITYAPPOINTMENT A " +
                     " WHERE A.ACCESSION_NO IS NOT NULL AND  TO_CHAR (VOUCHER_DT, 'RRRR-MM-DD') = TO_CHAR (SYSDATE,'RRRR-MM-DD'))" +
-                    " WHERE RESULT_CHECK=0  " +
-                    "  ORDER BY VOUCHER_DT DESC, VOUCHER_NO ASC ";
-            Connection con= DBC.createCp();
+                    " WHERE RESULT_CHECK=0  " ;
+                    //" AND VOUCHER_NO IN (SELECT VOUCHER_NO FROM EH_PRESCPOE WHERE CONSULT_BY = ) ";
+//                    "  ORDER BY VOUCHER_DT DESC, VOUCHER_NO ASC ";
+
             log.info(query);
             Statement st=con.createStatement();
             ResultSet rs=st.executeQuery(query);
@@ -53,16 +55,25 @@ public class PatientServiceImpl implements PatientService {
                 pi.setNoCheck("No");
                 list.add(pi);
             }
+
         }catch (Exception e){
             e.printStackTrace();
         }
+//        finally {
+//            try {
+//                con.close();
+//            } catch (SQLException e) {
+//                throw new RuntimeException(e);
+//            }
+//        }
         return list;
     }
 
     @Override
     public List<PatientInfo> getSearchinfos(String parameter1, String startDate, String endDate) {
+//        Connection con= DBC.createCp();
         List<PatientInfo> list=new ArrayList<>();
-        try{
+        try(Connection con= DBC.createCp();){
             String query="SELECT PRIORITY, VOUCHER_NO,ACCESSION_NO, DELIVERY_DT, REG_NO,PATIENTNAME, ADMISSION_NO, TEST_NO, TRUNC(VOUCHER_DT) AS VOUCHER_DT, TEST_NAME,SC_DT,  RESULT_CHECK " +
                     "         FROM ( " +
                     "SELECT A.PRIORITY, " +
@@ -98,7 +109,6 @@ public class PatientServiceImpl implements PatientService {
             query += " ORDER BY TRUNC(VOUCHER_DT) DESC, VOUCHER_NO ASC";
             log.info("Search patient Infos(Pending) : " + query);
 
-            Connection con=DBC.createCp();
             Statement st=con.createStatement();
             ResultSet rs=st.executeQuery(query);
             while (rs.next()){
@@ -116,13 +126,21 @@ public class PatientServiceImpl implements PatientService {
         }catch (Exception e){
             e.printStackTrace();
         }
+//        finally {
+//            try {
+//                con.close();
+//            } catch (SQLException e) {
+//                throw new RuntimeException(e);
+//            }
+//        }
         return list;
     }
 
     @Override
     public List<PatientInfo> getCompleteSearchinfos(String parameter1, String startDate, String endDate) {
+//        Connection con=DBC.createCp();
         List<PatientInfo> list=new ArrayList<>();
-        try{
+        try(Connection con= DBC.createCp();){
             String query="SELECT PRIORITY, VOUCHER_NO,ACCESSION_NO, DELIVERY_DT, REG_NO,PATIENTNAME, ADMISSION_NO, TEST_NO, TRUNC(VOUCHER_DT) AS VOUCHER_DT, TEST_NAME,SC_DT,  RESULT_CHECK " +
                     "         FROM ( " +
                     "SELECT A.PRIORITY, " +
@@ -159,7 +177,7 @@ public class PatientServiceImpl implements PatientService {
             }
             query += " ORDER BY TRUNC(VOUCHER_DT) DESC, VOUCHER_NO ASC";
             log.info("search patient Infos(Complete) : " + query);
-            Connection con=DBC.createCp();
+
             Statement st= con.createStatement();
             ResultSet rs=st.executeQuery(query);
             while (rs.next()){
@@ -173,16 +191,25 @@ public class PatientServiceImpl implements PatientService {
                 pi.setNoCheck("Yes");
                 list.add(pi);
             }
+
         }catch (Exception e){
             e.printStackTrace();
         }
+//        finally {
+//            try {
+//                con.close();
+//            } catch (SQLException e) {
+//                throw new RuntimeException(e);
+//            }
+//        }
         return list;
     }
 
     @Override
     public List<PatientInfo> preparedByInfos() {
+//        Connection con=DBC.createCp();
         List<PatientInfo> list=new ArrayList<>();
-        try{
+        try(Connection con= DBC.createCp();){
             String query="select EMP_NAME, EMP_NO from   " +
                     " (SELECT (FIRST_NAME || ' ' || MIDDLE_NAME || ' ' || LAST_NAME) EMP_NAME, A.EMP_NO, 2 ordering" +
                     "    FROM HR_EMPLOYEE A, DC_EMPLOYEE_QUALIFICATION B" +
@@ -191,7 +218,7 @@ public class PatientServiceImpl implements PatientService {
                     "    AND UPPER (EMP_LEVEL) IN ('B')  " +
                     "    union  select '--Select One--' EMP_NAME, 'R'  EMP_NO , 1 ordering from dual)" +
                     "order by ordering, EMP_NAME";
-            Connection con=DBC.createCp();
+
             log.info(query);
             Statement st=con.createStatement();
             ResultSet rs=st.executeQuery(query);
@@ -204,13 +231,21 @@ public class PatientServiceImpl implements PatientService {
         }catch (Exception e){
             e.printStackTrace();
         }
+//        finally {
+//            try {
+//                con.close();
+//            } catch (SQLException e) {
+//                throw new RuntimeException(e);
+//            }
+//        }
         return list;
     }
 
     @Override
     public List<PatientInfo> finalizedByInfos() {
+//        Connection con=DBC.createCp();
         List<PatientInfo> list=new ArrayList<>();
-        try {
+        try (Connection con= DBC.createCp();){
             String query="select EMP_NAME, EMP_NO from   " +
                     " (SELECT (FIRST_NAME || ' ' || MIDDLE_NAME || ' ' || LAST_NAME) EMP_NAME, A.EMP_NO, 2 ordering" +
                     "    FROM HR_EMPLOYEE A, DC_EMPLOYEE_QUALIFICATION B" +
@@ -219,7 +254,7 @@ public class PatientServiceImpl implements PatientService {
                     "    AND UPPER (EMP_LEVEL) IN ('B')  " +
                     "    union  select '--Select One--' EMP_NAME, 'R'  EMP_NO , 1 ordering from dual)" +
                     "order by ordering, EMP_NAME";
-            Connection con=DBC.createCp();
+
             log.info(query);
             Statement st=con.createStatement();
             ResultSet rs=st.executeQuery(query);
@@ -232,13 +267,21 @@ public class PatientServiceImpl implements PatientService {
         }catch (Exception e){
             e.printStackTrace();
         }
+//        finally {
+//            try {
+//                con.close();
+//            } catch (SQLException e) {
+//                throw new RuntimeException(e);
+//            }
+//        }
         return list;
     }
 
     @Override
     public List<PatientInfo> verifiedByFirstInfos() {
+//        Connection con=DBC.createCp();
         List<PatientInfo> list=new ArrayList<>();
-        try{
+        try(Connection con= DBC.createCp();){
             String query="select EMP_NAME, EMP_NO from   " +
                     " (SELECT (FIRST_NAME || ' ' || MIDDLE_NAME || ' ' || LAST_NAME) EMP_NAME, A.EMP_NO, 2 ordering" +
                     "    FROM HR_EMPLOYEE A, DC_EMPLOYEE_QUALIFICATION B" +
@@ -247,7 +290,7 @@ public class PatientServiceImpl implements PatientService {
                     "    AND UPPER (EMP_LEVEL) IN ('B')  " +
                     "    union  select '--Select One--' EMP_NAME, 'R'  EMP_NO , 1 ordering from dual)" +
                     "order by ordering, EMP_NAME";
-            Connection con=DBC.createCp();
+
             log.info(query);
             Statement st= con.createStatement();
             ResultSet rs=st.executeQuery(query);
@@ -260,13 +303,21 @@ public class PatientServiceImpl implements PatientService {
         }catch (Exception e){
             e.printStackTrace();
         }
+//        finally {
+//            try {
+//                con.close();
+//            } catch (SQLException e) {
+//                throw new RuntimeException(e);
+//            }
+//        }
         return list;
     }
 
     @Override
     public List<PatientInfo> verifiedBySecondInfos() {
+//        Connection con=DBC.createCp();
         List<PatientInfo> list=new ArrayList<>();
-        try{
+        try(Connection con= DBC.createCp();){
             String query="select EMP_NAME, EMP_NO from   " +
                     " (SELECT (FIRST_NAME || ' ' || MIDDLE_NAME || ' ' || LAST_NAME) EMP_NAME, A.EMP_NO, 2 ordering" +
                     "    FROM HR_EMPLOYEE A, DC_EMPLOYEE_QUALIFICATION B" +
@@ -275,7 +326,7 @@ public class PatientServiceImpl implements PatientService {
                     "    AND UPPER (EMP_LEVEL) IN ('B')  " +
                     "    union  select '--Select One--' EMP_NAME, 'R'  EMP_NO , 1 ordering from dual)" +
                     "order by ordering, EMP_NAME";
-            Connection con=DBC.createCp();
+
             log.info(query);
             Statement st=con.createStatement();
             ResultSet rs=st.executeQuery(query);
@@ -285,16 +336,25 @@ public class PatientServiceImpl implements PatientService {
                 pi.setVerifiedBySecondId(rs.getString(2));
                 list.add(pi);
             }
+
         }catch (Exception e){
             e.printStackTrace();
         }
+//        finally {
+//            try {
+//                con.close();
+//            } catch (SQLException e) {
+//                throw new RuntimeException(e);
+//            }
+//        }
         return list;
     }
 
     @Override
     public PatientInfo patientInfo(String accessionNo) {
+//        Connection con=DBC.createCp();
         PatientInfo pi=new PatientInfo();
-        try {
+        try(Connection con= DBC.createCp();) {
             String query= "SELECT a.accession_no,c.REG_NO,a.voucher_no,TO_CHAR(TRUNC (TO_DATE (voucher_dt)),'DD/MM/RRRR') VOUCHER_DT,c.full_name patient_name, \n" +
                     "                     cal_age (cal_dob) age, DECODE (c.gender,  'M', 'Male',  'F', 'Female',  'Others') gender, \n" +
                     "                     fnc_testname (a.test_no, 'I') test_name, TO_CHAR(TRUNC (TO_DATE (voucher_dt)),'DD/MM/RRRR') DELIVERY_DT, a.result_entry_timestamp,\n" +
@@ -305,9 +365,9 @@ public class PatientServiceImpl implements PatientService {
                     "                     FROM dc_modalityappointment a, dc_imagedynamictestresult b, op_registration c \n" +
                     "                     WHERE     a.accession_no = b.accession_no(+) \n" +
                     "                     AND a.reg_no = c.reg_no \n" +
-                    "                   AND a.accession_no = "+accessionNo+"";
+                    "                   AND a.accession_no ='" + accessionNo + "'";
             log.info("ACCSN : "+accessionNo);
-            Connection con=DBC.createCp();
+
             log.info(query);
             Statement st=con.createStatement();
             ResultSet rs=st.executeQuery(query);
@@ -321,28 +381,37 @@ public class PatientServiceImpl implements PatientService {
                 pi.setGender(rs.getString(7));
                 pi.setTestName(rs.getString(8));
             }
+
         }catch (Exception e){
             e.printStackTrace();
         }
+//        finally {
+//            try {
+//                con.close();
+//            } catch (SQLException e) {
+//                throw new RuntimeException(e);
+//            }
+//        }
         return pi;
     }
 
     @Override
     public PatientInfo reportInfo(String accessionNo) {
+//        Connection con=DBC.createCp();
         PatientInfo pi=new PatientInfo();
-        try{
+        try(Connection con= DBC.createCp();){
             String query="SELECT c.REG_NO,a.voucher_no,TO_CHAR(TRUNC (TO_DATE (voucher_dt)),'DD/MM/RRRR') VOUCHER_DT,c.full_name patient_name, "
                     + " cal_age (cal_dob) age, DECODE (c.gender,  'M', 'Male',  'F', 'Female',  'Others') gender, "
                     + " fnc_testname (a.test_no, 'I') test_name, TO_CHAR(TRUNC (TO_DATE (voucher_dt)),'DD/MM/RRRR') DELIVERY_DT, a.result_entry_timestamp,"
-                    + " (SELECT doctor_name FROM hpms_doctor WHERE doctor_no = a.REFFERED_BY) ref_by_name,fnc_ename (b.verified_by) verified_name, "
+                    + " (SELECT doctor_name||' '||qualification FROM hpms_doctor WHERE doctor_no = a.REFFERED_BY) ref_by_name,fnc_ename (b.verified_by) verified_name, "
                     + " fnc_ename (b.finalize_by) finalized_name,fnc_ename(b.VERIFY1ST_BY)VERIFY1ST_Name,fnc_ename(b.VERIFY2ND_BY)VERIFY2ND_Name, "
                     + " FNC_DOCQUALIFICATION_SEAL (b.verified_by) qualification ,"
                     + " case when admission_no is not null then 'IPD' else 'OPD' end bed ,admission_no "
                     + " FROM dc_modalityappointment a, dc_imagedynamictestresult b, op_registration c "
                     + " WHERE     a.accession_no = b.accession_no(+) "
                     + " AND a.reg_no = c.reg_no "
-                    + " AND a.accession_no = " + accessionNo + "";
-            Connection con=DBC.createCp();
+                    + " AND a.accession_no ='" + accessionNo + "'";
+
             log.info(query);
             Statement st=con.createStatement();
             ResultSet rs=st.executeQuery(query);
@@ -367,14 +436,22 @@ public class PatientServiceImpl implements PatientService {
         }catch (Exception e){
             e.printStackTrace();
         }
+//        finally {
+//            try {
+//                con.close();
+//            } catch (SQLException e) {
+//                throw new RuntimeException(e);
+//            }
+//        }
         return pi;
     }
 
     @Override
     public List<PatientInfo> finalizedByInfos1(String accessionNo) {
+//        Connection con=DBC.createCp();
         List<PatientInfo> list=new ArrayList<>();
-        try{
-            String query=" select DOCTOR_NO,DOCTOR_NAME,QUALIFICATION" +
+        try(Connection con= DBC.createCp();){
+            String query="select DOCTOR_NO,DOCTOR_NAME,QUALIFICATION" +
                     "    from (select EMP_NO DOCTOR_NO, ACCESSION_NO, q.EMP_NAME DOCTOR_NAME, q.EMP_QUALIFICATION QUALIFICATION, 1 sl_no" +
                     "    from dc_imagedynamictestresult i, dc_employee_qualification q" +
                     "    where i.VERIFIED_BY = q.EMP_NO" +
@@ -394,8 +471,8 @@ public class PatientServiceImpl implements PatientService {
                     "    from dc_imagedynamictestresult i, dc_employee_qualification q" +
                     "    where i.VERIFY2ND_BY = q.EMP_NO" +
                     "     and EMP_TYPE = 'I')" +
-                    "where DOCTOR_NAME is not null and ACCESSION_NO = " + accessionNo + "";
-            Connection con=DBC.createCp();
+                    "where DOCTOR_NAME is not null and ACCESSION_NO ='" + accessionNo + "'";
+
             log.info(query);
             Statement st=con.createStatement();
             ResultSet rs=st.executeQuery(query);
@@ -406,16 +483,24 @@ public class PatientServiceImpl implements PatientService {
 
                 list.add(pi);
             }
-        }catch (Exception e){
+        }catch (SQLException e){
             e.printStackTrace();
         }
+//        finally {
+//            try {
+//                con.close();
+//            } catch (SQLException e) {
+//                throw new RuntimeException(e);
+//            }
+//        }
         return list;
     }
 
     @Override
     public List<PatientInfo> completePatientInfos() {
+//        Connection con=DBC.createCp();
         List<PatientInfo> list=new ArrayList<>();
-        try{
+        try(Connection con= DBC.createCp();){
             String query="SELECT PRIORITY, VOUCHER_NO,ACCESSION_NO, DELIVERY_DT, REG_NO,PATIENTNAME, ADMISSION_NO, TEST_NO, VOUCHER_DT, TEST_NAME,SC_DT,  RESULT_CHECK " +
                     "         FROM ( " +
                     "SELECT A.PRIORITY, " +
@@ -436,7 +521,7 @@ public class PatientServiceImpl implements PatientService {
                     " WHERE A.ACCESSION_NO IS NOT NULL AND  TO_CHAR(VOUCHER_DT, 'RRRR-MM-DD') = TO_CHAR (SYSDATE,'RRRR-MM-DD'))" +
                     " WHERE RESULT_CHECK=1 " +
                     "  ORDER BY VOUCHER_DT DESC, VOUCHER_NO ASC  ";
-            Connection con=DBC.createCp();
+
             log.info(query);
             Statement st=con.createStatement();
             ResultSet rs=st.executeQuery(query);
@@ -451,22 +536,31 @@ public class PatientServiceImpl implements PatientService {
                 patientInfo.setYesCheck("Yes");
                 list.add(patientInfo);
             }
+
         }catch (Exception e){
             e.printStackTrace();
         }
+//        finally {
+//            try {
+//                con.close();
+//            } catch (SQLException e) {
+//                throw new RuntimeException(e);
+//            }
+//        }
         return list;
     }
 
     @Override
     public PatientInfo completeSetPatientInfo(String employeeId, String accessionNo) {
+//        Connection con=DBC.createCp();
         PatientInfo pi=new PatientInfo();
-        try{
+        try(Connection con= DBC.createCp();){
             String query="SELECT a.priority,b.test_done, a.accession_no,a.admission_no,to_char(voucher_dt,'dd/MM/yyyy hh12:mm') voucher_dt,b.FINALIZE_BY,b.VERIFIED_BY,"
                     + "b.VERIFY1ST_BY, b.VERIFY2ND_BY, a.voucher_no,a.reg_no, c.full_name patient_name,cal_age (cal_dob) age,"
                     + " DECODE (c.gender,  'M', 'Male',  'F', 'Female',  'Others') gender,"
                     + " a.test_no, fnc_testname (a.test_no, 'I') test_name, a.delivery_dt,"
                     + " b.result_status, a.result_entry_timestamp, FNC_CLIENTNAME (a.reg_no) sponsor,"
-                    + " (SELECT doctor_name FROM hpms_doctor WHERE doctor_no = a.REFFERED_BY) ref_by_name,"
+                    + " (SELECT doctor_name||' '||qualification  FROM hpms_doctor WHERE doctor_no = a.REFFERED_BY) ref_by_name,"
                     + " DECODE (b.result_status, 0, '', (SELECT level_name FROM dc_verifylevel x "
                     + " WHERE level_no = b.result_status)) rs_level,"
                     + " (select LOGEMP_NO FROM HR_EMPLOYEE WHERE EMP_NO='" + employeeId + "')logEmpNo "
@@ -474,7 +568,7 @@ public class PatientServiceImpl implements PatientService {
                     + " WHERE     a.accession_no = b.accession_no(+) "
                     + " AND a.reg_no = c.reg_no "
                     + " AND a.accession_no = '" + accessionNo + "'";
-            Connection con=DBC.createCp();
+
             Statement st=con.createStatement();
             ResultSet rs=st.executeQuery(query);
             while (rs.next()){
@@ -496,23 +590,32 @@ public class PatientServiceImpl implements PatientService {
                 pi.setTestName(rs.getString(16));
                 pi.setRefDoctor(rs.getString(21));
             }
+
         }catch (SQLException ex){
             ex.printStackTrace();
         }
+//        finally {
+//            try {
+//                con.close();
+//            } catch (SQLException e) {
+//                throw new RuntimeException(e);
+//            }
+//        }
         return pi;
     }
 
     @Override
     public PatientInfo pendingSetPatientInfo(String employeeId, String accessionNo) {
+//        Connection con=DBC.createCp();
         PatientInfo pi=new PatientInfo();
-        try {
+        try (Connection con= DBC.createCp();){
 
             String query="SELECT a.priority,b.test_done, a.accession_no,a.admission_no,to_char(voucher_dt,'dd/MM/yyyy hh12:mm') voucher_dt,b.FINALIZE_BY,b.VERIFIED_BY,"
                     + "b.VERIFY1ST_BY, b.VERIFY2ND_BY, a.voucher_no,a.reg_no, c.full_name patient_name,cal_age (cal_dob) age,"
                     + " DECODE (c.gender,  'M', 'Male',  'F', 'Female',  'Others') gender,"
                     + " a.test_no, fnc_testname (a.test_no, 'I') test_name, a.delivery_dt,"
                     + " b.result_status, a.result_entry_timestamp, FNC_CLIENTNAME (a.reg_no) sponsor,"
-                    + " (SELECT doctor_name FROM hpms_doctor WHERE doctor_no = a.REFFERED_BY) ref_by_name,"
+                    + " (SELECT doctor_name||' '||qualification  FROM hpms_doctor WHERE doctor_no = a.REFFERED_BY) ref_by_name,"
                     + " DECODE (b.result_status, 0, '', (SELECT level_name FROM dc_verifylevel x "
                     + " WHERE level_no = b.result_status)) rs_level,"
                     + " (select LOGEMP_NO FROM HR_EMPLOYEE WHERE EMP_NO='" + employeeId + "')logEmpNo "
@@ -520,7 +623,7 @@ public class PatientServiceImpl implements PatientService {
                     + " WHERE     a.accession_no = b.accession_no(+) "
                     + " AND a.reg_no = c.reg_no "
                     + " AND a.accession_no = '" + accessionNo + "'";
-            Connection con=DBC.createCp();
+
             Statement st=con.createStatement();
             ResultSet rs=st.executeQuery(query);
             while(rs.next()){
@@ -540,26 +643,42 @@ public class PatientServiceImpl implements PatientService {
                 pi.setTestName(rs.getString(16));
                 pi.setRefDoctor(rs.getString(21));
             }
+
         }catch (Exception e){
             e.printStackTrace();
         }
+//        finally {
+//            try {
+//                con.close();
+//            } catch (SQLException e) {
+//                throw new RuntimeException(e);
+//            }
+//        }
         return pi;
     }
 
     @Override
     public String getPath() {
+//        Connection con=DBC.createCp();
         String path="";
-        try{
-            String query="select  PACS_IMAGE_PATH FROM SC_SYSTEM_CONTROL WHERE  COMPANY_NO='1'";
-            Connection con=DBC.createCp();
+        try(Connection con= DBC.createCp();){
+            String query="select PACS_IMAGE_PATH FROM SC_SYSTEM_CONTROL WHERE  COMPANY_NO='1'";
             Statement st=con.createStatement();
             ResultSet rs=st.executeQuery(query);
             while (rs.next()){
                 path = rs.getString("PACS_IMAGE_PATH");
             }
+            log.info("Image path : "+path);
         }catch (SQLException ex){
             ex.printStackTrace();
         }
+//        finally {
+//            try {
+//                con.close();
+//            } catch (SQLException e) {
+//                throw new RuntimeException(e);
+//            }
+//        }
         return path;
     }
 
@@ -567,10 +686,10 @@ public class PatientServiceImpl implements PatientService {
     public void  saveOrUpdateInfo(String employeeId, String accessionNo, String voucherNo, String testNo, String testName, String preBy, String fyBy, String vFirstBy, String vSecondBy, String pendingPadb) {
         int getRecord = 0;
         PreparedStatement pstm=null;
-        Connection con=DBC.createCp();
-        try {
+//        Connection con=DBC.createCp();
+        try (Connection con= DBC.createCp()){
             String getQuery = "select * from dc_imagedynamictestresult "
-                    + " where accession_no=" + accessionNo + "";
+                    + " where accession_no='" + accessionNo + "'";
             pstm = con.prepareStatement(getQuery);
             log.info("getQuery" + getQuery);
             ResultSet getRs = pstm.executeQuery();
@@ -686,21 +805,27 @@ public class PatientServiceImpl implements PatientService {
 
             }
 
-        }
-        catch (SQLException ex) {
+        }catch (SQLException ex) {
             log.info ("SQLException:" + ex.getMessage());
 
         }
+//        finally {
+//            try {
+//                con.close();
+//            } catch (SQLException e) {
+//                throw new RuntimeException(e);
+//            }
+//        }
     }
 
     @Override
     public void completeSaveOrUpdateInfo(String employeeId, String accessionNo, String voucherNo, String testNo, String testName, String preBy, String fyBy, String vFirstBy, String vSecondBy,String pendingPadb) {
         int getRecord = 0;
         PreparedStatement pstm = null;
-        Connection con=DBC.createCp();
-        try {
+//        Connection con=DBC.createCp();
+        try(Connection con= DBC.createCp();) {
             String getQuery = "select * from dc_imagedynamictestresult "
-                    + " where accession_no=" + accessionNo + "";
+                    + " where accession_no='" + accessionNo + "'";
             pstm =con.prepareStatement(getQuery);
             log.info("getQuery" + getQuery);
             ResultSet getRs = pstm.executeQuery();
@@ -815,11 +940,17 @@ public class PatientServiceImpl implements PatientService {
 //                verifiedBySecond.setDisable(true);
 
             }
-
         }
         catch (SQLException ex) {
             log.info("SQLException:" + ex.getMessage());
 
         }
+//        finally {
+//            try {
+//                con.close();
+//            } catch (SQLException e) {
+//                throw new RuntimeException(e);
+//            }
+//        }
     }
 }

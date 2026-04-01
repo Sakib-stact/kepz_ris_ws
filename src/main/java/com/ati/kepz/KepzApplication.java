@@ -11,5 +11,4 @@ public class KepzApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(KepzApplication.class, args);
 	}
-
 }

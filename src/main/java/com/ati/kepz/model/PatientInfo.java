@@ -39,6 +39,7 @@ public class PatientInfo {
     private String verifiedBySecondId;
     private String verifiedBySecondName;
     private String empNo;
+//    private String deptNo;
     private String yesCheck;
     private String noCheck;
     private String deptName;

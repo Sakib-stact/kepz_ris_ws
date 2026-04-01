@@ -6,10 +6,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 
+import java.sql.SQLException;
 import java.util.List;
 
-@Controller
+@RestController
 public class DcmViewController {
     private PatientAccessionInfoService patientAccessionInfoService;
     @Autowired
@@ -17,8 +19,8 @@ public class DcmViewController {
         this.patientAccessionInfoService = patientAccessionInfoService;
     }
     @GetMapping("/DbPacsController")
-    public List<PatientAccessionInfo> dbPacs(@RequestParam(value = "AccessionNo") String AccessionNo){
-        List<PatientAccessionInfo> pai=patientAccessionInfoService.DbPacsController(AccessionNo);
+    public List<PatientAccessionInfo> dbPacs(@RequestParam(value = "AccessionNo") String AccessionNo) throws SQLException {
+        List<PatientAccessionInfo> pai=patientAccessionInfoService.DbPacsControllers(AccessionNo);
         return pai;
     }
 }
